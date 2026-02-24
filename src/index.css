@@ -1,0 +1,110 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 40 33% 98%;
+    --foreground: 30 14% 15%;
+    --card: 40 33% 98%;
+    --card-foreground: 30 14% 15%;
+    --popover: 40 33% 98%;
+    --popover-foreground: 30 14% 15%;
+    --primary: 30 14% 15%;
+    --primary-foreground: 40 33% 98%;
+    --secondary: 38 30% 90%;
+    --secondary-foreground: 30 14% 15%;
+    --muted: 38 30% 92%;
+    --muted-foreground: 30 10% 40%;
+    --accent: 12 30% 86%;
+    --accent-foreground: 30 14% 15%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 38 25% 85%;
+    --input: 38 25% 85%;
+    --ring: 30 14% 15%;
+    --radius: 0.625rem;
+    --sidebar-background: 40 33% 98%;
+    --sidebar-foreground: 30 14% 15%;
+    --sidebar-primary: 30 14% 15%;
+    --sidebar-primary-foreground: 40 33% 98%;
+    --sidebar-accent: 38 30% 92%;
+    --sidebar-accent-foreground: 30 14% 15%;
+    --sidebar-border: 38 25% 88%;
+    --sidebar-ring: 30 14% 15%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    @apply bg-cream-50 text-espresso font-sans antialiased;
+    font-feature-settings: "kern" 1, "liga" 1;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-serif font-medium tracking-tight;
+  }
+  
+  ::selection {
+    @apply bg-champagne text-espresso;
+  }
+}
+
+@layer components {
+  .text-balance {
+    text-wrap: balance;
+  }
+  
+  .glass {
+    @apply backdrop-blur-md bg-cream-50/80;
+  }
+  
+  .glass-dark {
+    @apply backdrop-blur-md bg-espresso/80;
+  }
+}
+
+@layer utilities {
+  .ease-luxury {
+    transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  
+  .animation-luxury {
+    animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  
+  .text-shadow-soft {
+    text-shadow: 0 2px 10px rgba(43, 38, 32, 0.1);
+  }
+}
+
+/* Lenis smooth scroll */
+html.lenis, html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+.lenis.lenis-scrolling iframe {
+  pointer-events: none;
+}
